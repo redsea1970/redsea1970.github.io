@@ -1,343 +1,450 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио AI-инженерия, LLM, RAG, Python, автоматизация, Computer Vision и Robotics.">
     <title>Портфолио: AI-инженерия и LLM</title>
+
     <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
             background: #0f172a;
             color: #e2e8f0;
+            line-height: 1.6;
+            padding: 40px 20px;
         }
 
-        h1,
-        h2 {
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        header h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            color: #f8fafc;
+            margin-bottom: 14px;
+        }
+
+        header p {
+            max-width: 780px;
+            margin: 0 auto;
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        .section-title {
+            font-size: 25px;
             color: #38bdf8;
+            margin: 42px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
         }
 
-        .project {
-            margin-bottom: 20px;
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
         }
 
-        a {
-            color: #7dd3fc;
-            text-decoration: none;
+        .card {
+            display: flex;
+            flex-direction: column;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 22px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        a:hover {
-            text-decoration: underline;
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #38bdf8;
+        }
+
+        .card h2 {
+            color: #f8fafc;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 14px;
+            flex-grow: 1;
+            margin-bottom: 18px;
         }
 
         .links {
-            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .links a {
+            display: inline-block;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border: 1px solid #0e7490;
+            border-radius: 6px;
+            padding: 7px 12px;
+            transition: background 0.2s ease;
+        }
+
+        .links a:hover {
+            background: #164e63;
+            color: #f0f9ff;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 55px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 14px;
+            }
+
+            .card {
+                padding: 18px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <h1>Портфолио: AI-инженерия и LLM</h1>
-    <p>Разрабатываю практические решения на базе LLM: от промт-инжиниринга до RAG-систем, агентов и оценки.</p>
+<div class="container">
 
-    <div class="project">
-        <h2>Prompt Engineering Lab</h2>
-        <p>Лаборатория промтов: baseline, RICCE, Few-shot, цепочки, JSON-тесты. Автооценка 20 задач × 3 варианта
-            (baseline 90%, RICCE 90%, Few-shot 10%). Оборонительный промпт, guardrails (PII, токсичность).</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/prompt-engineering-lab">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>AI Review Intelligence</h2>
-        <p>Streamlit-приложение для анализа отзывов: AI-судья (4.20/5), кэширование, фильтр PII (маскировка
-            email/телефона), точность 100% на тестовом CSV.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/ai-review-intelligence">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Telegram AI Assistant</h2>
-        <p>Telegram-бот (aiogram): inline-кнопки 👍/👎, краткосрочная и долговременная память (user_prefs.json),
-            PII-фильтр.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/telegram-ai-assistant">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Prompt Library</h2>
-        <p>Библиотека из 23 промптов: роли, паттерны, домены, автоматизация, 10 JSON-шаблонов. Версионирование через
-            prompts.py.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/prompt-library">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Portfolio Cases</h2>
-        <p>3 кейса (анализ отзывов, недельный отчёт, лендинг): prompt.md, input/output, notes.md с ограничениями.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/portfolio-cases">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>LLM Evaluation Harness</h2>
-        <p>Харнесс оценки LLM: 20 тестов, exact match (45%), AI-судья (0.4583), pairwise comparison с проверкой
-            позиционного предубеждения (40% консистентности).</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/llm-evaluation-harness">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>RAG Docs Assistant</h2>
-        <p>RAG с гибридным поиском (TF-IDF + эмбеддинги, RRF), Contextual Retrieval. Метрики: precision 0.80,
-            faithfulness 0.49.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/rag-docs-assistant">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>MM-RAG Visual</h2>
-        <p>Мультимодальный RAG: поиск по тексту и описаниям изображений, TF-IDF, ответ с источником.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/mm-rag-visual">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>RAG Evaluation with RAGAS</h2>
-        <p>Оценка RAG: context_precision 0.867, context_recall 0.741, faithfulness 0.789, answer_relevancy 0.423.
-            Расширение запроса.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/rag-eval-ragas">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>RAG LangGraph Agent</h2>
-        <p>Циклический граф (agent → retrieve → improve → generate) на чистом Python, без LangGraph API. 4/5 вопросов с
-            ответом.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/rag-langgraph-agent">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>RAG Security Red Team</h2>
-        <p>Red team для RAG: иерархия инструкций, метрики ASR (0%) и FRR (70%), 10 атак + 10 безопасных запросов.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/rag-security-redteam">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Mini Agent</h2>
-        <p>ReAct + Reflexion: цикл Thought → Action → Observation, метрики success_rate, false_done, avg_steps.
-            Сравнение с рефлексией и без.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/mini-agent">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>AI Architecture Blueprint</h2>
-        <p>Эталонная архитектура AI-приложения: 9 слоёв, 4 YAML-конфига, Mermaid-схема, guardrails и prompts.py.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/ai-architecture-blueprint">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Finetune vs RAG</h2>
-        <p>Сравнение Zero-shot (0%) / RAG (80%) / Finetune (100%, demo): синтетика (85 пар), расширение запроса,
-            таблица.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/finetune-vs-rag">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>RAG-Eval-Monitor</h2>
-        <p>Конвейер оценки и мониторинга RAG: метрики, AI-судья на TF-IDF, срезы данных, логирование JSONL, дрейф. Демо
-            без API.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/rag-eval-monitor">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>RAG-Advanced-Retrieval</h2>
-        <p>Три режима извлечения: baseline dense, query expansion (HyDE), query decomposition (Least-to-Most).
-            Офлайн-сравнение по hit@1, hit@3, MRR.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/rag-advanced-retrieval">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>CLI Scraper</h2>
-        <p>Парсер HTML-заголовков на Python с BeautifulSoup, CLI-интерфейсом и логированием.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/cli-scraper">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>CI/CD Demo (Docker + GitHub Actions)</h2>
-        <p>CI/CD для CLI-утилиты: GitHub Actions (flake8 + pytest), Docker, docker-compose. 3 теста passed, зелёный
-            CI-бейдж в README. Сквозной пример: от локальных тестов до автоматической проверки на GitHub.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/cli-scraper">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Landing Figma</h2>
-        <p>Адаптивный одностраничный лендинг на чистом HTML и CSS. Темная тема, сетка проектов, плавные анимации.</p>
-        <div class="links">
-            <a href="https://redsea1970.github.io/landing-figma/">Посмотреть сайт</a>
-            <a href="https://github.com/redsea1970/landing-figma">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Django Notes API</h2>
-        <p>CRUD-приложение «Заметки» на Django + DRF: регистрация, токен-авторизация, REST API, SQLite.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/django-notes-api">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="project">
-        <h2>Tello GUI (PyQt5 + CV)</h2>
-        <p>Десктоп-приложение для управления дроном Tello (mock-режим): PyQt5 GUI, видеопоток, телеметрия, ручное
-            управление, RTH, детекция объектов через OpenCV DNN MobileNet-SSD (COCO).</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/tello-gui">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>Тепловизионный контроль (ИК-диагностика)</h2>
-        <p>Анализ тепловизионного изображения: генерация теплового поля с горячими зонами, поиск зон по порогу,
-            классификация (LOW/MEDIUM/HIGH/CRITICAL), аннотация, JSON-отчёт и визуальный отчёт Matplotlib. Стек: Python,
-            OpenCV, NumPy, Matplotlib.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/thermal-inspection">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>GraphRAG + Neo4j + RAG (demo)</h2>
-        <p>GraphRAG-демо: извлечение сущностей и связей из русского текста (Natasha: PER/ORG/LOC,
-            WORKS_AT/LOCATED_IN/RELATED_TO), построение графа знаний (NetworkX), загрузка в Neo4j через Docker
-            (типизированные связи: MERGE по имени отношения). Оверрайды организаций (Сбер, Газпром → ORG). RAG-слой:
-            вопрос → сущности → retrieval фактов из графа (Neo4j + офлайн-fallback graph.json) → ответ LLM. Провайдеры
-            LLM: MockLLM (офлайн), OllamaLLM (локальная Ollama через HTTP /api/generate, env OLLAMA_HOST/OLLAMA_MODEL) и
-            OpenAILLM (env OPENAI_API_KEY/OPENAI_MODEL/OPENAI_BASE_URL); мягкий fallback на MockLLM при недоступности
-            провайдера. Переключение в CLI: python rag_demo.py --llm mock|ollama|openai "...". Стек: Python, spaCy,
-            Natasha, NetworkX, Neo4j (Docker), LangChain, httpx, Ollama, OpenAI.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/graphrag">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>ai-scraper: многопоточный веб-скрапер + БД</h2>
-        <p>Многопоточный веб-скрапер на ThreadPoolExecutor (по умолчанию 8 воркеров): загрузка страниц (requests +
-            BeautifulSoup4, таймауты, User-Agent, обрезка script/style), извлечение заголовка и текста. Хранение в
-            SQLite через SQLAlchemy 2.0 ORM (DeclarativeBase, Mapped): модель Page, upsert по url (повторный запуск не
-            дублирует записи), потокобезопасная запись под threading.Lock. CLI на argparse, статистика
-            total/ok/failed/saved. Тесты pytest (3 passed). Стек: Python, requests, BeautifulSoup4, SQLAlchemy 2.0,
-            SQLite, ThreadPoolExecutor, pytest.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/ai-scraper">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>landing-figma + LLM-демо (FastAPI proxy to Ollama)</h2>
-        <p>Лендинг (HTML/CSS/JS, GitHub Pages) дополнен LLM-демо: FastAPI-прокси к локальной Ollama. Эндпоинты GET
-            /health и POST /chat (httpx -> OLLAMA_URL/api/generate, env OLLAMA_URL=http://localhost:11434,
-            OLLAMA_MODEL=llama3.2), CORS для фронтенда, тест pytest (1 passed). Стек: Python, FastAPI, uvicorn, httpx,
-            Ollama, GitHub Pages, GitHub Actions, pytest.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/landing-figma">GitHub (код)</a>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2>ci-cd-pipeline: CI/CD + Docker + GHCR</h2>
-        <p>Учебный Python-проект с полным CI/CD-пайплайном: пакет src/app (add, health), тесты pytest. GitHub Actions:
-            job test (black --check, mypy strict, pytest) и job docker (сборка и пуш образа в GHCR
-            ghcr.io/redsea1970/ci-cd-pipeline:latest через GITHUB_TOKEN). Dockerfile на python:3.12-slim, установка
-            пакета через pip install -e . Стек: Python, pytest, black, mypy, Docker, GitHub Actions, GHCR.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/ci-cd-pipeline">GitHub (код)</a>
-            <a href="https://github.com/redsea1970/ci-cd-pipeline/pkgs/container/ci-cd-pipeline">GHCR (образ)</a>
-        </div>
-    </div>
-    <div class="card">
-        <h2>n8n Automation Portfolio</h2>
-        <p>5 учебных workflow для автоматизации: Telegram-боты, Google Sheets, парсинг API, AI-агенты и Release Digest.
+    <header>
+        <h1>Портфолио: AI-инженерия и LLM</h1>
+        <p>
+            Разрабатываю практические решения на базе LLM: от промт-инжиниринга
+            до RAG-систем, агентов и оценки. Также работаю с Python,
+            автоматизацией, Computer Vision и Robotics.
         </p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/n8n-automation" target="_blank">GitHub Repo</a>
-        </div>
-    </div>
+    </header>
 
-    <div class="card">
-        <h2>Uptime Monitor</h2>
-        <p>Мониторинг доступности сайта каждые 5 минут с отправкой уведомлений в Telegram при сбоях.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/n8n-automation" target="_blank">GitHub Repo</a>
+    <h2 class="section-title">AI, LLM и RAG</h2>
+
+    <main class="projects">
+
+        <div class="card">
+            <h2>Prompt Engineering Lab</h2>
+            <p>Лаборатория промтов: baseline, RICCE, Few-shot, цепочки, JSON-тесты. Автооценка 20 задач × 3 варианта (baseline 90%, RICCE 90%, Few-shot 10%). Оборонительный промпт, guardrails (PII, токсичность).</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/Prompt-Engineering-Lab" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <h2>GitHub → Telegram Notifier</h2>
-        <p>n8n workflow: уведомления в Telegram о новых push/PR/release в GitHub-репозиториях.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/github-telegram-notifier" target="_blank">GitHub Repo</a>
+
+        <div class="card">
+            <h2>AI Review Intelligence</h2>
+            <p>Streamlit-приложение для анализа отзывов: AI-судья (4.20/5), кэширование, фильтр PII (маскировка email/телефона), точность 100% на тестовом CSV.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/AI-Review-Intelligence" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <h2>YouTube Content Factory</h2>
-        <p>Автоматизация производства контента: сценарий, озвучка, сборка видео через n8n.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/youtube-content-factory" target="_blank">GitHub Repo</a>
+
+        <div class="card">
+            <h2>Telegram AI Assistant</h2>
+            <p>Telegram-бот (aiogram): inline-кнопки 👍/👎, краткосрочная и долговременная память (user_prefs.json), PII-фильтр.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/telegram-ai-assistant" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <h2>Telegram PDF RAG</h2>
-        <p>RAG-бот в Telegram: загрузка PDF, индексация и ответы по документам через LLM.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/telegram-pdf-rag" target="_blank">GitHub Repo</a>
+
+        <div class="card">
+            <h2>Prompt Library</h2>
+            <p>Библиотека из 23 промптов: роли, паттерны, домены, автоматизация, 10 JSON-шаблонов. Версионирование через prompts.py.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/prompt-library" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <h2>Tello Object Detector</h2>
-        <p>Детектор объектов для Tello: MobileNet-SSD (OpenCV DNN), mock-режим, обработка кадров в реальном времени.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/tello-object-detector" target="_blank">GitHub Repo</a>
+
+        <div class="card">
+            <h2>Portfolio Cases</h2>
+            <p>3 кейса (анализ отзывов, недельный отчёт, лендинг): prompt.md, input/output, notes.md с ограничениями.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/portfolio-cases" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
         </div>
-    </div>
-    <div class="card">
-        <h2>Thermal Report Generator</h2>
-        <p>Генератор тепловизионных отчётов: анализ зон, классификация, JSON-отчёт и визуальный график Matplotlib.</p>
-        <div class="links">
-            <a href="https://github.com/redsea1970/thermal-report-generator" target="_blank">GitHub Repo</a>
+
+        <div class="card">
+            <h2>LLM Evaluation Harness</h2>
+            <p>Харнесс оценки LLM: 20 тестов, exact match (45%), AI-судья (0.4583), pairwise comparison с проверкой позиционного предубеждения (40% консистентности).</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/llm-evaluation-harness" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
         </div>
-    </div>
+
+        <div class="card">
+            <h2>RAG Docs Assistant</h2>
+            <p>RAG с гибридным поиском (TF-IDF + эмбеддинги, RRF), Contextual Retrieval. Метрики: precision 0.80, faithfulness 0.49.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/rag-docs-assistant" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>MM-RAG Visual</h2>
+            <p>Мультимодальный RAG: поиск по тексту и описаниям изображений, TF-IDF, ответ с источником.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/mm-rag-visual" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>RAG Evaluation with RAGAS</h2>
+            <p>Оценка RAG: context_precision 0.867, context_recall 0.741, faithfulness 0.789, answer_relevancy 0.423. Расширение запроса.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/rag-eval-ragas" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>RAG LangGraph Agent</h2>
+            <p>Циклический граф (agent → retrieve → improve → generate) на чистом Python, без LangGraph API. 4/5 вопросов с ответом.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/rag-langgraph-agent" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>RAG Security Red Team</h2>
+            <p>Red team для RAG: иерархия инструкций, метрики ASR (0%) и FRR (70%), 10 атак + 10 безопасных запросов.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/rag-security-redteam" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Mini Agent</h2>
+            <p>ReAct + Reflexion: цикл Thought → Action → Observation, метрики success_rate, false_done, avg_steps. Сравнение с рефлексией и без.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/mini-agent" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>AI Architecture Blueprint</h2>
+            <p>Эталонная архитектура AI-приложения: 9 слоёв, 4 YAML-конфига, Mermaid-схема, guardrails и prompts.py.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/ai-architecture-blueprint" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Finetune vs RAG</h2>
+            <p>Сравнение Zero-shot (0%) / RAG (80%) / Finetune (100%, demo): синтетика (85 пар), расширение запроса, таблица.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/finetune-vs-rag" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>RAG-Eval-Monitor</h2>
+            <p>Конвейер оценки и мониторинга RAG: метрики, AI-судья на TF-IDF, срезы данных, логирование JSONL, дрейф. Демо без API.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/rag-eval-monitor" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>RAG-Advanced-Retrieval</h2>
+            <p>Три режима извлечения: baseline dense, query expansion (HyDE), query decomposition (Least-to-Most). Офлайн-сравнение по hit@1, hit@3, MRR.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/rag-advanced-retrieval" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>GraphRAG + Neo4j + RAG (demo)</h2>
+            <p>GraphRAG-демо: извлечение сущностей и связей из русского текста (Natasha: PER/ORG/LOC, WORKS_AT/LOCATED_IN/RELATED_TO), построение графа знаний (NetworkX), загрузка в Neo4j через Docker. RAG-слой: retrieval фактов из графа и ответ LLM. Провайдеры MockLLM, OllamaLLM и OpenAILLM с fallback. Стек: Python, spaCy, Natasha, NetworkX, Neo4j, LangChain, httpx, Ollama, OpenAI.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/graphrag" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Python Tutorial RAG</h2>
+            <p>Гибридная RAG-система по официальной документации Python: семантический поиск, BM25, reranking, Ollama и Telegram-бот. Hit@1: 1.0, Hit@3: 1.0, MRR: 1.0 на тестовом наборе из 18 вопросов.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/python-tutorial-rag" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+    </main>
+
+    <h2 class="section-title">Python, Backend и автоматизация</h2>
+
+    <section class="projects">
+
+        <div class="card">
+            <h2>CLI Scraper</h2>
+            <p>Парсер HTML-заголовков на Python с BeautifulSoup, CLI-интерфейсом и логированием.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/cli-scraper" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>CI/CD Demo (Docker + GitHub Actions)</h2>
+            <p>CI/CD для CLI-утилиты: GitHub Actions (flake8 + pytest), Docker, docker-compose. 3 теста passed, зелёный CI-бейдж в README. Сквозной пример: от локальных тестов до автоматической проверки на GitHub.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/ci-cd-pipeline" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Django Notes API</h2>
+            <p>CRUD-приложение «Заметки» на Django + DRF: регистрация, токен-авторизация, REST API, SQLite.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/django-notes-api" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>ai-scraper: многопоточный веб-скрапер + БД</h2>
+            <p>Многопоточный веб-скрапер на ThreadPoolExecutor: загрузка страниц, извлечение заголовка и текста. SQLite через SQLAlchemy 2.0 ORM, upsert по URL, потокобезопасная запись. CLI на argparse. Тесты pytest: 3 passed.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/ai-scraper" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>landing-figma + LLM-демо</h2>
+            <p>Лендинг (HTML/CSS/JS) дополнен LLM-демо: FastAPI-прокси к локальной Ollama. Эндпоинты GET /health и POST /chat, CORS, тест pytest (1 passed).</p>
+            <div class="links">
+                <a href="https://redsea1970.github.io/" target="_blank" rel="noopener noreferrer">Посмотреть сайт</a>
+                <a href="https://github.com/redsea1970/landing-figma" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>ci-cd-pipeline: CI/CD + Docker + GHCR</h2>
+            <p>Python-проект с CI/CD: pytest, black --check, mypy strict, Docker и GitHub Actions. Сборка и публикация образа в GitHub Container Registry (GHCR).</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/ci-cd-pipeline" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+                <a href="https://github.com/redsea1970?tab=packages" target="_blank" rel="noopener noreferrer">GHCR (образы)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>n8n Automation Portfolio</h2>
+            <p>5 учебных workflow для автоматизации: Telegram-боты, Google Sheets, парсинг API, AI-агенты и Release Digest.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/n8n-automation" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Uptime Monitor</h2>
+            <p>Мониторинг доступности сайта каждые 5 минут с отправкой уведомлений в Telegram при сбоях.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>GitHub → Telegram Notifier</h2>
+            <p>n8n workflow: уведомления в Telegram о новых push/PR/release в GitHub-репозиториях.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/github-telegram-notifier" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>YouTube Content Factory</h2>
+            <p>Автоматизация производства контента: сценарий, озвучка, сборка видео через n8n.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/youtube-content-factory" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Telegram PDF RAG</h2>
+            <p>RAG-бот в Telegram: загрузка PDF, индексация и ответы по документам через LLM.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/telegram-pdf-rag" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Computer Vision и Robotics</h2>
+
+    <section class="projects">
+
+        <div class="card">
+            <h2>Tello GUI (PyQt5 + CV)</h2>
+            <p>Десктоп-приложение для управления дроном Tello (mock-режим): PyQt5 GUI, видеопоток, телеметрия, ручное управление, RTH, детекция объектов через OpenCV DNN MobileNet-SSD (COCO).</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/tello-gui" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Tello Object Detector</h2>
+            <p>Детектор объектов для Tello: MobileNet-SSD (OpenCV DNN), mock-режим, обработка кадров в реальном времени.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/tello-object-detector" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Тепловизионный контроль (ИК-диагностика)</h2>
+            <p>Анализ тепловизионного изображения: генерация теплового поля с горячими зонами, поиск зон по порогу, классификация (LOW/MEDIUM/HIGH/CRITICAL), аннотация, JSON-отчёт и визуальный отчёт Matplotlib. Стек: Python, OpenCV, NumPy, Matplotlib.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/thermal-inspection" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Thermal Report Generator</h2>
+            <p>Генератор тепловизионных отчётов: анализ зон, классификация, JSON-отчёт и визуальный график Matplotlib.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/thermal-report-generator" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Web-разработка</h2>
+
+    <section class="projects">
+
+        <div class="card">
+            <h2>Landing Figma</h2>
+            <p>Адаптивный одностраничный лендинг на чистом HTML и CSS. Темная тема, сетка проектов, плавные анимации.</p>
+            <div class="links">
+                <a href="https://redsea1970.github.io/" target="_blank" rel="noopener noreferrer">Посмотреть сайт</a>
+                <a href="https://github.com/redsea1970/landing-figma" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 · AI Engineering · LLM · RAG · Python · Computer Vision · Robotics</p>
+        <p><a href="https://github.com/redsea1970/landing-figma" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">GitHub Profile</a></p>
+    </footer>
+
+</div>
 </body>
-
 </html>
