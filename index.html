@@ -7,126 +7,59 @@
     <title>Портфолио: AI-инженерия и LLM</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
-            line-height: 1.6;
-            padding: 40px 20px;
-        }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080d18;--surface:#111a2b;--surface-hover:#17243a;--border:rgba(148,163,184,.16);--text:#e5edf8;--muted:#94a3b8;--accent:#38bdf8;--accent-2:#2dd4bf}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 15% 5%,rgba(14,116,144,.16),transparent 35%),radial-gradient(ellipse at 85% 20%,rgba(37,99,235,.12),transparent 35%),var(--bg);color:var(--text);line-height:1.7;padding:48px 24px;min-height:100vh}
+.container{max-width:1240px;margin:0 auto}
+header{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:420px;text-align:center;padding:85px 30px 75px;margin-bottom:65px;border:1px solid var(--border);border-radius:28px;background:linear-gradient(90deg,rgba(7,15,28,.88),rgba(7,15,28,.55)),linear-gradient(0deg,rgba(7,15,28,.4),rgba(7,15,28,.15)),url("assets/hero-uav-ai.png") center 48%/cover no-repeat;overflow:hidden}
+header:before{content:"";position:absolute;width:320px;height:320px;top:-190px;left:calc(50% - 160px);background:var(--accent);opacity:.13;filter:blur(90px);border-radius:50%}
+header h1{position:relative;font-size:clamp(34px,6vw,58px);line-height:1.15;letter-spacing:-1.8px;color:#f8fafc;margin-bottom:24px}
+header p{position:relative;max-width:780px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px)}
+.section-title{display:flex;align-items:center;gap:16px;font-size:clamp(23px,3vw,29px);color:#f1f5f9;margin:58px 0 25px;padding-bottom:15px;border-bottom:1px solid var(--border)}
+.section-title:before{content:"";width:5px;height:30px;flex-shrink:0;border-radius:5px;background:linear-gradient(var(--accent),var(--accent-2))}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;min-height:230px;padding:27px;overflow:hidden;background:linear-gradient(145deg,var(--surface),#0e1726);border:1px solid var(--border);border-radius:18px;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.card:before{content:"";position:absolute;top:0;left:25px;right:25px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),transparent);opacity:0;transition:opacity .3s ease}
+.card:hover{transform:translateY(-7px);background:linear-gradient(145deg,var(--surface-hover),#101d31);border-color:rgba(56,189,248,.48)}
+.card:hover:before{opacity:1}
+.card h2{color:#f1f5f9;font-size:19px;line-height:1.4;margin-bottom:14px}
+.card p{color:var(--muted);font-size:14px;flex-grow:1;margin-bottom:24px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.links a{display:inline-flex;align-items:center;color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(56,189,248,.3);border-radius:8px;padding:8px 14px;background:rgba(14,116,144,.08);transition:all .25s ease}
+.links a:hover{color:#fff;background:rgba(14,116,144,.28);border-color:var(--accent);transform:translateY(-2px)}
+footer{text-align:center;color:#64748b;margin-top:85px;padding:30px 15px;border-top:1px solid var(--border);font-size:14px}
+footer a{text-decoration:none}
+@media(max-width:600px){body{padding:20px 14px}header{padding:55px 20px;margin-bottom:45px;border-radius:20px}.projects{grid-template-columns:1fr;gap:16px}.card{padding:22px;min-height:auto}.section-title{margin-top:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
 
-        header {
-            text-align: center;
-            margin-bottom: 45px;
-        }
+.card-image {
+    display: block;
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    filter: brightness(1.18) saturate(1.08);
+    border-radius: 11px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+    .card-image {
+        height: 190px;
+    }
+}
 
-        header h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            color: #f8fafc;
-            margin-bottom: 14px;
-        }
 
-        header p {
-            max-width: 780px;
-            margin: 0 auto;
-            color: #94a3b8;
-            font-size: 17px;
-        }
+.section-nav{position:sticky;top:12px;z-index:1000;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:20px auto 55px;padding:10px;border:1px solid var(--border);border-radius:14px;background:rgba(8,13,24,.96);backdrop-filter:blur(14px)}
+.section-nav a{color:var(--text);text-decoration:none;font-size:14px;font-weight:600;padding:10px 17px;border:1px solid var(--border);border-radius:10px;background:rgba(17,26,43,.85);transition:all .25s ease}
+.section-nav a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+.section-title[id]{scroll-margin-top:25px}
+@media(max-width:600px){.section-nav{top:6px;gap:8px;margin:15px auto 40px}.section-nav a{font-size:12px;padding:9px 12px}}
+/* Sticky section navigation */
 
-        .section-title {
-            font-size: 25px;
-            color: #38bdf8;
-            margin: 42px 0 20px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #334155;
-        }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            display: flex;
-            flex-direction: column;
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 22px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: #38bdf8;
-        }
-
-        .card h2 {
-            color: #f8fafc;
-            font-size: 19px;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #cbd5e1;
-            font-size: 14px;
-            flex-grow: 1;
-            margin-bottom: 18px;
-        }
-
-        .links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: auto;
-        }
-
-        .links a {
-            display: inline-block;
-            color: #38bdf8;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            border: 1px solid #0e7490;
-            border-radius: 6px;
-            padding: 7px 12px;
-            transition: background 0.2s ease;
-        }
-
-        .links a:hover {
-            background: #164e63;
-            color: #f0f9ff;
-        }
-
-        footer {
-            text-align: center;
-            color: #64748b;
-            margin-top: 55px;
-            font-size: 14px;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 25px 14px;
-            }
-
-            .card {
-                padding: 18px;
-            }
-        }
-    </style>
+</style>
 </head>
 
 <body>
@@ -141,11 +74,20 @@
         </p>
     </header>
 
-    <h2 class="section-title">AI, LLM и RAG</h2>
+    <nav class="section-nav" aria-label="Section navigation">
+        <a href="#ai-rag">AI / LLM / RAG</a>
+        <a href="#python-backend">Python / Backend</a>
+        <a href="#computer-vision">Computer Vision / Robotics</a>
+        <a href="#web-development">Web</a>
+    </nav>
+
+
+    <h2 class="section-title" id="ai-rag">AI, LLM и RAG</h2>
 
     <main class="projects">
 
         <div class="card">
+            <img class="card-image" src="assets/prompt-engineering-lab.png" alt="Prompt Engineering Lab ? AI prompt engineering workspace">
             <h2>Prompt Engineering Lab</h2>
             <p>Лаборатория промтов: baseline, RICCE, Few-shot, цепочки, JSON-тесты. Автооценка 20 задач × 3 варианта (baseline 90%, RICCE 90%, Few-shot 10%). Оборонительный промпт, guardrails (PII, токсичность).</p>
             <div class="links">
@@ -154,6 +96,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/ai-review-intelligence.png" alt="AI Review Intelligence ? ?????? ??????? ? AI-?????????">
             <h2>AI Review Intelligence</h2>
             <p>Streamlit-приложение для анализа отзывов: AI-судья (4.20/5), кэширование, фильтр PII (маскировка email/телефона), точность 100% на тестовом CSV.</p>
             <div class="links">
@@ -162,6 +105,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/telegram-ai-assistant.png" alt="Telegram AI Assistant ? ???????????????? Telegram-???">
             <h2>Telegram AI Assistant</h2>
             <p>Telegram-бот (aiogram): inline-кнопки 👍/👎, краткосрочная и долговременная память (user_prefs.json), PII-фильтр.</p>
             <div class="links">
@@ -170,6 +114,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/prompt-library.png" alt="Prompt Library ? ?????????? ??????? ????????">
             <h2>Prompt Library</h2>
             <p>Библиотека из 23 промптов: роли, паттерны, домены, автоматизация, 10 JSON-шаблонов. Версионирование через prompts.py.</p>
             <div class="links">
@@ -178,6 +123,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/portfolio-cases.png" alt="Portfolio Cases project preview" loading="lazy">
             <h2>Portfolio Cases</h2>
             <p>3 кейса (анализ отзывов, недельный отчёт, лендинг): prompt.md, input/output, notes.md с ограничениями.</p>
             <div class="links">
@@ -186,6 +132,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/llm-evaluation-harness.png" alt="LLM Evaluation Harness project preview" loading="lazy">
             <h2>LLM Evaluation Harness</h2>
             <p>Харнесс оценки LLM: 20 тестов, exact match (45%), AI-судья (0.4583), pairwise comparison с проверкой позиционного предубеждения (40% консистентности).</p>
             <div class="links">
@@ -194,6 +141,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/rag-docs-assistant.png" alt="RAG Docs Assistant project preview" loading="lazy">
             <h2>RAG Docs Assistant</h2>
             <p>RAG с гибридным поиском (TF-IDF + эмбеддинги, RRF), Contextual Retrieval. Метрики: precision 0.80, faithfulness 0.49.</p>
             <div class="links">
@@ -202,6 +150,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/mm-rag-visual.png" alt="MM-RAG Visual project preview" loading="lazy">
             <h2>MM-RAG Visual</h2>
             <p>Мультимодальный RAG: поиск по тексту и описаниям изображений, TF-IDF, ответ с источником.</p>
             <div class="links">
@@ -210,6 +159,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/rag-evaluation-ragas.png" alt="RAG Evaluation with RAGAS project preview" loading="lazy">
             <h2>RAG Evaluation with RAGAS</h2>
             <p>Оценка RAG: context_precision 0.867, context_recall 0.741, faithfulness 0.789, answer_relevancy 0.423. Расширение запроса.</p>
             <div class="links">
@@ -218,6 +168,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/rag-langgraph-agent.png" alt="RAG LangGraph Agent project preview" loading="lazy">
             <h2>RAG LangGraph Agent</h2>
             <p>Циклический граф (agent → retrieve → improve → generate) на чистом Python, без LangGraph API. 4/5 вопросов с ответом.</p>
             <div class="links">
@@ -226,6 +177,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/rag-security-red-team.png" alt="RAG Security Red Team project preview" loading="lazy">
             <h2>RAG Security Red Team</h2>
             <p>Red team для RAG: иерархия инструкций, метрики ASR (0%) и FRR (70%), 10 атак + 10 безопасных запросов.</p>
             <div class="links">
@@ -234,6 +186,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/mini-agent.png" alt="Mini Agent project preview" loading="lazy">
             <h2>Mini Agent</h2>
             <p>ReAct + Reflexion: цикл Thought → Action → Observation, метрики success_rate, false_done, avg_steps. Сравнение с рефлексией и без.</p>
             <div class="links">
@@ -242,6 +195,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/ai-architecture-blueprint.png" alt="AI Architecture Blueprint project preview" loading="lazy">
             <h2>AI Architecture Blueprint</h2>
             <p>Эталонная архитектура AI-приложения: 9 слоёв, 4 YAML-конфига, Mermaid-схема, guardrails и prompts.py.</p>
             <div class="links">
@@ -250,6 +204,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/finetune-vs-rag.png" alt="Fine-tuning vs RAG project preview" loading="lazy">
             <h2>Finetune vs RAG</h2>
             <p>Сравнение Zero-shot (0%) / RAG (80%) / Finetune (100%, demo): синтетика (85 пар), расширение запроса, таблица.</p>
             <div class="links">
@@ -258,6 +213,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/rag-eval-monitor.png" alt="RAG-Eval-Monitor project preview" loading="lazy">
             <h2>RAG-Eval-Monitor</h2>
             <p>Конвейер оценки и мониторинга RAG: метрики, AI-судья на TF-IDF, срезы данных, логирование JSONL, дрейф. Демо без API.</p>
             <div class="links">
@@ -266,6 +222,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/rag-advanced-retrieval.png" alt="RAG-Advanced-Retrieval project preview" loading="lazy">
             <h2>RAG-Advanced-Retrieval</h2>
             <p>Три режима извлечения: baseline dense, query expansion (HyDE), query decomposition (Least-to-Most). Офлайн-сравнение по hit@1, hit@3, MRR.</p>
             <div class="links">
@@ -274,6 +231,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/graphrag-neo4j-rag-demo.png" alt="GraphRAG + Neo4j + RAG demo project preview" loading="lazy">
             <h2>GraphRAG + Neo4j + RAG (demo)</h2>
             <p>GraphRAG-демо: извлечение сущностей и связей из русского текста (Natasha: PER/ORG/LOC, WORKS_AT/LOCATED_IN/RELATED_TO), построение графа знаний (NetworkX), загрузка в Neo4j через Docker. RAG-слой: retrieval фактов из графа и ответ LLM. Провайдеры MockLLM, OllamaLLM и OpenAILLM с fallback. Стек: Python, spaCy, Natasha, NetworkX, Neo4j, LangChain, httpx, Ollama, OpenAI.</p>
             <div class="links">
@@ -282,6 +240,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/python-tutorial-rag.png" alt="Python Tutorial RAG project preview" loading="lazy">
             <h2>Python Tutorial RAG</h2>
             <p>Гибридная RAG-система по официальной документации Python: семантический поиск, BM25, reranking, Ollama и Telegram-бот. Hit@1: 1.0, Hit@3: 1.0, MRR: 1.0 на тестовом наборе из 18 вопросов.</p>
             <div class="links">
@@ -291,11 +250,12 @@
 
     </main>
 
-    <h2 class="section-title">Python, Backend и автоматизация</h2>
+    <h2 class="section-title" id="python-backend">Python, Backend и автоматизация</h2>
 
     <section class="projects">
 
         <div class="card">
+            <img class="card-image" src="assets/cli-scraper.png" alt="CLI Scraper project preview" loading="lazy">
             <h2>CLI Scraper</h2>
             <p>Парсер HTML-заголовков на Python с BeautifulSoup, CLI-интерфейсом и логированием.</p>
             <div class="links">
@@ -304,6 +264,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/ci-cd-demo.png" alt="CI/CD pipeline project preview" loading="lazy">
             <h2>CI/CD Demo (Docker + GitHub Actions)</h2>
             <p>CI/CD для CLI-утилиты: GitHub Actions (flake8 + pytest), Docker, docker-compose. 3 теста passed, зелёный CI-бейдж в README. Сквозной пример: от локальных тестов до автоматической проверки на GitHub.</p>
             <div class="links">
@@ -312,6 +273,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/django-notes-api.png" alt="Django Notes API project preview" loading="lazy">
             <h2>Django Notes API</h2>
             <p>CRUD-приложение «Заметки» на Django + DRF: регистрация, токен-авторизация, REST API, SQLite.</p>
             <div class="links">
@@ -320,6 +282,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/ai-scraper.png" alt="AI Scraper project preview" loading="lazy">
             <h2>ai-scraper: многопоточный веб-скрапер + БД</h2>
             <p>Многопоточный веб-скрапер на ThreadPoolExecutor: загрузка страниц, извлечение заголовка и текста. SQLite через SQLAlchemy 2.0 ORM, upsert по URL, потокобезопасная запись. CLI на argparse. Тесты pytest: 3 passed.</p>
             <div class="links">
@@ -328,6 +291,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/landing-figma-llm-demo.png" alt="Landing page with local LLM chat demo" loading="lazy">
             <h2>landing-figma + LLM-демо</h2>
             <p>Лендинг (HTML/CSS/JS) дополнен LLM-демо: FastAPI-прокси к локальной Ollama. Эндпоинты GET /health и POST /chat, CORS, тест pytest (1 passed).</p>
             <div class="links">
@@ -337,6 +301,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/ci-cd-pipeline.png" alt="CI/CD pipeline with Docker and GitHub Container Registry" loading="lazy">
             <h2>ci-cd-pipeline: CI/CD + Docker + GHCR</h2>
             <p>Python-проект с CI/CD: pytest, black --check, mypy strict, Docker и GitHub Actions. Сборка и публикация образа в GitHub Container Registry (GHCR).</p>
             <div class="links">
@@ -346,6 +311,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/n8n-automation-portfolio.png" alt="n8n automation workflows portfolio" loading="lazy">
             <h2>n8n Automation Portfolio</h2>
             <p>5 учебных workflow для автоматизации: Telegram-боты, Google Sheets, парсинг API, AI-агенты и Release Digest.</p>
             <div class="links">
@@ -354,6 +320,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/uptime-monitor.png" alt="Uptime monitoring dashboard" loading="lazy">
             <h2>Uptime Monitor</h2>
             <p>Мониторинг доступности сайта каждые 5 минут с отправкой уведомлений в Telegram при сбоях.</p>
             <div class="links">
@@ -362,6 +329,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/github-telegram-notifier.png" alt="GitHub to Telegram automated notifications" loading="lazy">
             <h2>GitHub → Telegram Notifier</h2>
             <p>n8n workflow: уведомления в Telegram о новых push/PR/release в GitHub-репозиториях.</p>
             <div class="links">
@@ -370,6 +338,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/youtube-content-factory.png" alt="AI-powered YouTube content production workflow" loading="lazy">
             <h2>YouTube Content Factory</h2>
             <p>Автоматизация производства контента: сценарий, озвучка, сборка видео через n8n.</p>
             <div class="links">
@@ -378,6 +347,7 @@
         </div>
 
         <div class="card">
+            <img class="card-image" src="assets/telegram-pdf-rag.png" alt="Telegram PDF RAG assistant" loading="lazy">
             <h2>Telegram PDF RAG</h2>
             <p>RAG-бот в Telegram: загрузка PDF, индексация и ответы по документам через LLM.</p>
             <div class="links">
@@ -387,7 +357,7 @@
 
     </section>
 
-    <h2 class="section-title">Computer Vision и Robotics</h2>
+    <h2 class="section-title" id="computer-vision">Computer Vision и Robotics</h2>
 
     <section class="projects">
 
@@ -432,11 +402,12 @@
 
     </section>
 
-    <h2 class="section-title">Web-разработка</h2>
+    <h2 class="section-title" id="web-development">Web-разработка</h2>
 
     <section class="projects">
 
         <div class="card">
+            <img class="card-image" src="images/landing-preview.jpg" alt="Landing page project preview" loading="lazy">
             <h2>Landing Figma</h2>
             <p>Адаптивный одностраничный лендинг на чистом HTML и CSS. Темная тема, сетка проектов, плавные анимации.</p>
             <div class="links">
@@ -449,7 +420,7 @@
 
     <footer>
         <p>© 2026 · AI Engineering · LLM · RAG · Python · Computer Vision · Robotics</p>
-        <p><a href="https://github.com/redsea1970/landing-figma" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">GitHub Profile</a></p>
+        <p><a href="https://github.com/redsea1970" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">GitHub Profile</a></p>
     </footer>
 
 </div>
