@@ -13,7 +13,21 @@
 html{scroll-behavior:smooth}
 body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 15% 5%,rgba(14,116,144,.16),transparent 35%),radial-gradient(ellipse at 85% 20%,rgba(37,99,235,.12),transparent 35%),var(--bg);color:var(--text);line-height:1.7;padding:48px 24px;min-height:100vh}
 .container{max-width:1240px;margin:0 auto}
-header{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:420px;text-align:center;padding:85px 30px 75px;margin-bottom:65px;border:1px solid var(--border);border-radius:28px;background:linear-gradient(90deg,rgba(7,15,28,.88),rgba(7,15,28,.55)),linear-gradient(0deg,rgba(7,15,28,.4),rgba(7,15,28,.15)),url("assets/hero-uav-ai.png") center 48%/cover no-repeat;overflow:hidden}
+header.hero-image{
+    display:block;
+    min-height:0;
+    padding:0;
+    margin-bottom:65px;
+    border:1px solid var(--border);
+    border-radius:28px;
+    background:none;
+    overflow:hidden;
+}
+header.hero-image img{
+    display:block;
+    width:100%;
+    height:auto;
+}
 header:before{content:"";position:absolute;width:320px;height:320px;top:-190px;left:calc(50% - 160px);background:var(--accent);opacity:.13;filter:blur(90px);border-radius:50%}
 header h1{position:relative;font-size:clamp(34px,6vw,58px);line-height:1.15;letter-spacing:-1.8px;color:#f8fafc;margin-bottom:24px}
 header p{position:relative;max-width:780px;margin:0 auto;color:var(--muted);font-size:clamp(16px,2vw,19px)}
@@ -57,19 +71,94 @@ footer a{text-decoration:none}
 @media(max-width:600px){.section-nav{top:6px;gap:8px;margin:15px auto 40px}.section-nav a{font-size:12px;padding:9px 12px}}
 /* Sticky section navigation */
 
+/* YouTube Content Factory slider */
+.card-slider {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.card-slider .card-image {
+    margin-bottom: 0;
+}
+
+.card-slider .card-image[hidden] {
+    display: none !important;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    background: rgba(8,13,24,.75);
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.slider-prev { left: 10px; }
+.slider-next { right: 10px; }
+
+.slider-arrow:hover {
+    background: rgba(56,189,248,.85);
+}
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.slider-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #64748b;
+    cursor: pointer;
+}
+
+.slider-dots button.active {
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.card:has(.card-slider) p {
+    padding: 12px;
+    border: 1px solid rgba(56,189,248,.35);
+    border-radius: 10px;
+    animation: youtube-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes youtube-pulse {
+    0%, 100% { box-shadow: 0 0 4px rgba(56,189,248,.15); }
+    50% { box-shadow: 0 0 14px rgba(56,189,248,.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card:has(.card-slider) p {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
 <body>
 <div class="container">
 
-    <header>
-        <h1>Портфолио: AI-инженерия и LLM</h1>
-        <p>
-            Разрабатываю практические решения на базе LLM: от промт-инжиниринга
-            до RAG-систем, агентов и оценки. Также работаю с Python,
-            автоматизацией, Computer Vision и Robotics.
-        </p>
+        <header class="hero-image">
+        <img
+            src="assets/hero-uav-ai-with-text.png"
+            alt="Портфолио: AI-инженерия и LLM, RAG, Computer Vision, UAV и Robotics"
+        >
     </header>
 
     <nav class="section-nav" aria-label="Section navigation">
@@ -336,7 +425,16 @@ footer a{text-decoration:none}
         </div>
 
         <div class="card">
-            <img class="card-image" src="assets/youtube-content-factory.png" alt="AI-powered YouTube content production workflow" loading="lazy">
+            <div class="card-slider" data-slider>
+    <img class="card-image" src="assets/youtube-content-factory.png" alt="YouTube Content Factory — версия 1" loading="lazy">
+    <img class="card-image" src="assets/youtube-content-factory2.png" alt="YouTube Content Factory — версия 2" loading="lazy" hidden>
+    <button class="slider-arrow slider-prev" type="button" aria-label="Предыдущее изображение">‹</button>
+    <button class="slider-arrow slider-next" type="button" aria-label="Следующее изображение">›</button>
+    <div class="slider-dots">
+        <button type="button" aria-label="Показать изображение 1" class="active"></button>
+        <button type="button" aria-label="Показать изображение 2"></button>
+    </div>
+</div>
             <h2>YouTube Content Factory</h2>
             <p>Автоматизация производства контента: сценарий, озвучка, сборка видео через n8n.</p>
             <div class="links">
@@ -422,5 +520,79 @@ footer a{text-decoration:none}
     </footer>
 
 </div>
+
+<script>
+document.querySelectorAll('[data-slider]').forEach(slider => {
+    const images = [...slider.querySelectorAll('.card-image')];
+    const dots = [...slider.querySelectorAll('.slider-dots button')];
+    const prev = slider.querySelector('.slider-prev');
+    const next = slider.querySelector('.slider-next');
+
+    let current = 0;
+    let timer = null;
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    function showImage(index) {
+        current = (index + images.length) % images.length;
+
+        images.forEach((image, i) => {
+            image.hidden = i !== current;
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === current);
+            dot.setAttribute('aria-pressed', String(i === current));
+        });
+    }
+
+    function stopAuto() {
+        clearInterval(timer);
+        timer = null;
+    }
+
+    function startAuto() {
+        stopAuto();
+
+        if (!reducedMotion) {
+            timer = setInterval(() => {
+                showImage(current + 1);
+            }, 4500);
+        }
+    }
+
+    prev.addEventListener('click', () => {
+        showImage(current - 1);
+        startAuto();
+    });
+
+    next.addEventListener('click', () => {
+        showImage(current + 1);
+        startAuto();
+    });
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showImage(index);
+            startAuto();
+        });
+    });
+
+    slider.addEventListener('mouseenter', stopAuto);
+    slider.addEventListener('mouseleave', startAuto);
+    slider.addEventListener('focusin', stopAuto);
+    slider.addEventListener('focusout', event => {
+        if (!slider.contains(event.relatedTarget)) {
+            startAuto();
+        }
+    });
+
+    showImage(0);
+    startAuto();
+});
+</script>
+
 </body>
 </html>
