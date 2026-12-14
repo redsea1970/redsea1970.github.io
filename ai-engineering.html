@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#101522;--panel:#192235;--line:#2c3b55;--text:#e8edf7;--muted:#9eacc2;--accent:#76a9fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}
+main{max-width:950px;margin:40px auto;padding:0 20px}
+a{color:var(--accent);text-decoration:none}
+h1{font-size:clamp(28px,5vw,42px);margin-bottom:5px}
+.sub{color:var(--muted);margin-top:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{background:#263650;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 17px;cursor:pointer;font-size:15px}
+button.active,button:hover{background:#31517d;border-color:var(--accent)}
+.tab{display:none}.tab.active{display:block}
+.video{aspect-ratio:16/9;background:#080d17;border:1px dashed #536782;border-radius:10px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+textarea{width:100%;min-height:230px;background:#0d1421;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:14px;font:14px/1.5 Consolas,monospace;resize:vertical}
+input{width:100%;background:#0d1421;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:13px;font-size:15px}
+.result{margin-top:16px;padding:15px;background:#0d1421;border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;font:14px/1.5 Consolas,monospace;min-height:60px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.metric{background:#111b2b;border:1px solid var(--line);padding:16px;border-radius:10px}
+.metric strong{display:block;font-size:30px}
+.note{font-size:13px;color:var(--muted)}
+footer{margin:30px 0;color:var(--muted);font-size:13px}
+@media(max-width:600px){main{margin:22px auto}.panel{padding:15px}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← Назад к портфолио</a>
+<h1>AI Engineering Demo</h1>
+<p class="sub">Prompt Engineering · Sentiment Classification · RICCE</p>
+
+<section class="panel">
+<div class="tabs">
+<button class="active" data-tab="video">VIDEO</button>
+<button data-tab="prompt">PROMPT</button>
+<button data-tab="test">TEST</button>
+<button data-tab="results">RESULTS</button>
+</div>
+
+<div class="tab active" id="video">
+<video controls preload="metadata" style="width:100%;aspect-ratio:16/9;background:#080d17;border-radius:10px;">
+<source src="AI_Engineering_Demo.mp4" type="video/mp4">
+Ваш браузер не поддерживает воспроизведение видео.
+</video>
+</div>
+
+<div class="tab" id="prompt">
+<h2>RICCE prompt</h2>
+<p class="note">Текст можно редактировать. Это демонстрационная версия структуры промпта.</p>
+<textarea id="promptText">Role:
+Ты — аналитик клиентского опыта, специализирующийся на классификации отзывов покупателей.
+
+Instructions:
+Определи преобладающую тональность отзыва.
+Выбери одну категорию: positive, neutral или negative.
+Если присутствуют разные оценки, определи преобладающую тональность.
+
+Context:
+Результат будет использоваться в системе автоматического анализа клиентских отзывов.
+
+Constraints:
+Не придумывай факты.
+Используй только информацию из отзыва.
+Не добавляй текст вне заданного формата.
+Категория должна быть только одной из трёх разрешённых.
+
+Expected Output:
+Верни JSON:
+{
+  "sentiment": "positive",
+  "reason": "Краткое объяснение на основании текста"
+}</textarea>
+</div>
+
+<div class="tab" id="test">
+<h2>Проверка отзыва</h2>
+<p class="note">Локальная демонстрационная имитация классификации. Языковая модель не используется.</p>
+<label for="review">Введите отзыв:</label>
+<input id="review" placeholder="Например: Отличный товар, доставили быстро">
+<p><button id="runTest">Проверить отзыв</button></p>
+<div class="result" id="testResult">Результат появится здесь.</div>
+</div>
+
+<div class="tab" id="results">
+<h2>Результаты эксперимента</h2>
+<div class="metrics">
+<div class="metric"><strong>0/15</strong>Baseline · 0%</div>
+<div class="metric"><strong>13/15</strong>RICCE · 86,7%</div>
+</div>
+<p>По данным файла comparison.csv:</p>
+<ul>
+<li>Baseline: 15 ошибок, 1 ответ с неверным форматом.</li>
+<li>RICCE: 2 ошибки, 0 ответов с неверным форматом.</li>
+</ul>
+<p class="note">Тестовая выборка содержит 15 отзывов. Эти результаты не доказывают универсальную точность метода. Файл experiment-001.md описывает отдельный тест на 3 отзыва и пока не синхронизирован с таблицей результатов.</p>
+</div>
+</section>
+
+<footer>AI Engineering Portfolio · Демонстрация без подключения к внешней модели.</footer>
+</main>
+
+<script>
+document.querySelectorAll('[data-tab]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    button.classList.add('active');
+    document.getElementById(button.dataset.tab).classList.add('active');
+  });
+});
+
+document.getElementById('runTest').addEventListener('click',()=>{
+  const review=document.getElementById('review').value.trim().toLowerCase();
+  const result=document.getElementById('testResult');
+  if(!review){result.textContent='Введите текст отзыва.';return;}
+
+  const positive=['отличн','хорош','спасибо','быстро','вежлив','лучш','помог','работает'];
+  const negative=['ужасн','сломал','поврежд','опозд','поздно','не отвечает','не то','плох','недоволь','больше не'];
+  const p=positive.filter(word=>review.includes(word)).length;
+  const n=negative.filter(word=>review.includes(word)).length;
+  const sentiment=p>n?'positive':n>p?'negative':'neutral';
+  const reason=sentiment==='positive'
+    ?'Обнаружены положительные слова или выражения.'
+    :sentiment==='negative'
+    ?'Обнаружены отрицательные слова или выражения.'
+    :'Однозначные положительные или отрицательные маркеры не обнаружены.';
+  result.textContent=JSON.stringify({
+    sentiment:sentiment,
+    reason:reason,
+    mode:'demo_rules_not_ai'
+  },null,2);
+});
+</script>
+</body>
+</html>
