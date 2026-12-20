@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SEO Portfolio — поисковая оптимизация, технический SEO, аналитика и автоматизация.">
+<title>SEO Portfolio | AI Engineering Portfolio</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#080d18;
+--surface:#111a2b;
+--surface-hover:#17243a;
+--border:rgba(148,163,184,.16);
+--text:#e5edf8;
+--muted:#94a3b8;
+--accent:#38bdf8;
+--accent-2:#2dd4bf;
+}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,"Segoe UI",Arial,sans-serif;
+background:
+radial-gradient(ellipse at 15% 5%,rgba(14,116,144,.16),transparent 35%),
+radial-gradient(ellipse at 85% 20%,rgba(37,99,235,.12),transparent 35%),
+var(--bg);
+color:var(--text);
+line-height:1.7;
+padding:48px 24px;
+min-height:100vh;
+}
+.container{max-width:1240px;margin:0 auto}
+.hero{
+text-align:center;
+padding:65px 25px;
+margin-bottom:35px;
+border:1px solid var(--border);
+border-radius:28px;
+background:linear-gradient(145deg,rgba(17,26,43,.9),rgba(14,23,38,.8));
+}
+.eyebrow{
+color:var(--accent-2);
+font-size:13px;
+font-weight:700;
+letter-spacing:3px;
+text-transform:uppercase;
+margin-bottom:15px;
+}
+h1{
+font-size:clamp(38px,6vw,64px);
+line-height:1.15;
+letter-spacing:-1.8px;
+color:#f8fafc;
+margin-bottom:20px;
+}
+h1 span{
+background:linear-gradient(90deg,var(--accent),var(--accent-2));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+.hero p{
+max-width:750px;
+margin:auto;
+color:var(--muted);
+font-size:17px;
+}
+.nav{
+position:sticky;
+top:12px;
+z-index:10;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin:20px auto 55px;
+padding:10px;
+border:1px solid var(--border);
+border-radius:14px;
+background:rgba(8,13,24,.96);
+backdrop-filter:blur(14px);
+}
+.nav a{
+color:var(--text);
+text-decoration:none;
+font-size:14px;
+font-weight:600;
+padding:10px 17px;
+border:1px solid var(--border);
+border-radius:10px;
+background:rgba(17,26,43,.85);
+transition:.25s;
+}
+.nav a:hover{color:var(--accent);border-color:var(--accent)}
+.section-title{
+display:flex;
+align-items:center;
+gap:16px;
+font-size:clamp(23px,3vw,29px);
+color:#f1f5f9;
+margin:58px 0 25px;
+padding-bottom:15px;
+border-bottom:1px solid var(--border);
+}
+.section-title:before{
+content:"";
+width:5px;
+height:30px;
+border-radius:5px;
+background:linear-gradient(var(--accent),var(--accent-2));
+}
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:22px;
+}
+.card{
+position:relative;
+display:flex;
+flex-direction:column;
+min-height:225px;
+padding:27px;
+background:linear-gradient(145deg,var(--surface),#0e1726);
+border:1px solid var(--border);
+border-radius:18px;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+background:linear-gradient(145deg,var(--surface-hover),#101d31);
+border-color:rgba(56,189,248,.48);
+}
+.card h2{
+color:#f1f5f9;
+font-size:19px;
+margin-bottom:14px;
+}
+.card p{
+color:var(--muted);
+font-size:14px;
+flex-grow:1;
+}
+.status{
+display:inline-block;
+align-self:flex-start;
+margin-top:22px;
+padding:5px 11px;
+border-radius:7px;
+border:1px solid rgba(45,212,191,.25);
+color:var(--accent-2);
+font-size:11px;
+font-weight:700;
+letter-spacing:.7px;
+}
+.intro{
+color:var(--muted);
+max-width:850px;
+margin-bottom:28px;
+}
+footer{
+text-align:center;
+color:#64748b;
+margin-top:85px;
+padding:30px 15px;
+border-top:1px solid var(--border);
+font-size:14px;
+}
+footer a{color:var(--accent);text-decoration:none}
+@media(max-width:600px){
+body{padding:20px 14px}
+.hero{padding:45px 18px;border-radius:20px}
+.nav{top:6px;gap:8px;margin:15px auto 40px}
+.nav a{font-size:12px;padding:9px 12px}
+.projects{grid-template-columns:1fr;gap:16px}
+.card{padding:22px}
+.section-title{margin-top:42px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+scroll-behavior:auto!important;
+transition-duration:.01ms!important;
+}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="hero">
+<div class="eyebrow">AI Engineering Portfolio · SEO</div>
+<h1>Search Engine <span>Optimization</span></h1>
+<p>
+SEO, поисковая аналитика, техническая оптимизация
+и автоматизация процессов продвижения сайтов.
+Практические исследования и проекты.
+</p>
+</header>
+
+<nav class="nav" aria-label="Main navigation">
+<a href="../index.html">← Main Portfolio</a>
+<a href="#technical-seo">Technical SEO</a>
+<a href="#keyword-research">Keyword Research</a>
+<a href="#on-page">On-Page SEO</a>
+<a href="#automation">Automation</a>
+<a href="#analytics">Analytics</a>
+</nav>
+
+<h2 class="section-title">SEO Projects</h2>
+<p class="intro">
+Здесь будут собраны практические проекты по поисковой оптимизации,
+анализу сайтов, исследованию ключевых слов и автоматизации SEO-задач.
+Раздел будет пополняться по мере выполнения проектов.
+</p>
+
+<section class="projects">
+
+<article class="card" id="seo-rag-bot">
+<h2>SEO RAG Bot</h2>
+<p>RAG-система для поиска по SEO-документации Google и Яндекса. Реализованы BM25, векторный поиск ChromaDB и гибридный retrieval через RRF. Стек: Python, Streamlit, ChromaDB, Ollama. Benchmark: 35 запросов; BM25 Hit@3 — 51,4%, MRR — 0,4463.</p>
+<a href="https://github.com/redsea1970/seo-rag-bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:none;font-weight:600">GitHub Repository →</a>
+<span class="status">COMPLETED</span>
+</article>
+
+<article class="card" id="technical-seo">
+<h2>Technical SEO</h2>
+<p>
+Технический аудит сайтов: индексация, robots.txt, sitemap.xml,
+HTTP-статусы, canonical, структура URL и Core Web Vitals.
+</p>
+<span class="status">PLANNED</span>
+</article>
+
+<article class="card" id="keyword-research">
+<h2>Keyword Research</h2>
+<p>
+Исследование поисковых запросов, кластеризация семантики,
+анализ поискового спроса и конкурентной среды.
+</p>
+<span class="status">PLANNED</span>
+</article>
+
+<article class="card" id="on-page">
+<h2>On-Page SEO</h2>
+<p>
+Оптимизация страниц: Title, Description, заголовки,
+внутренняя перелинковка и структура контента.
+</p>
+<span class="status">PLANNED</span>
+</article>
+
+<article class="card" id="automation">
+<h2>Python SEO Automation</h2>
+<p>
+Автоматизация SEO-задач с Python: веб-краулинг,
+сбор метаданных, анализ ссылок и обработка результатов.
+</p>
+<span class="status">PLANNED</span>
+</article>
+
+<article class="card" id="analytics">
+<h2>SEO Analytics</h2>
+<p>
+Анализ поискового трафика, позиций, CTR,
+эффективности страниц и динамики органического поиска.
+</p>
+<span class="status">PLANNED</span>
+</article>
+
+<article class="card" id="competitor-analysis">
+<h2>Competitor Analysis</h2>
+<p>
+Анализ сайтов конкурентов, структуры страниц,
+контентной стратегии и поисковой видимости.
+</p>
+<span class="status">PLANNED</span>
+</article>
+
+</section>
+
+<footer>
+<p>© 2026 · SEO Portfolio · Search Engine Optimization</p>
+<p><a href="https://github.com/redsea1970" target="_blank" rel="noopener noreferrer">GitHub Profile</a></p>
+</footer>
+
+</div>
+</body>
+</html>
