@@ -174,7 +174,17 @@ footer a{text-decoration:none}
 
     <main class="projects">
 
-        <div class="card">
+        <div class="card" id="linkerator-card">
+            <h2>Linkerator — AI Agent for Semantic Site Interlinking</h2>
+            <p>AI-агент для семантической перелинковки сайтов: асинхронно обходит страницы, анализирует содержимое, строит граф семантической близости и предлагает внутренние ссылки с релевантными анкорами.</p>
+            <p><strong>Стек:</strong> Python, Pydantic, asyncio, aiohttp, BeautifulSoup4, Sentence Transformers, PyTorch, NumPy, scikit-learn, OpenAI API, structlog.</p>
+            <p><strong>Модули:</strong> crawler, vectorizer, graph_engine, anchor_generator, pipeline, models, config, interfaces, logger, utils.</p>
+            <div class="links">
+                <a href="assets/linkerator.zip" download>Скачать исходный код</a>
+                <a href="https://github.com/redsea1970/linkerator" target="_blank" rel="noopener noreferrer">GitHub (код)</a>
+            </div>
+        </div>
+<div class="card">
             <img class="card-image" src="assets/prompt-engineering-lab.png" alt="Prompt Engineering Lab ? AI prompt engineering workspace">
             <h2>Prompt Engineering Lab</h2>
             <p>Лаборатория промтов: baseline, RICCE, Few-shot, цепочки, JSON-тесты. Автооценка 20 задач × 3 варианта (baseline 90%, RICCE 90%, Few-shot 10%). Оборонительный промпт, guardrails (PII, токсичность).</p>
@@ -502,6 +512,15 @@ footer a{text-decoration:none}
             <p>Hands-on Python project focused on automated testing and quality engineering: pytest, parameterization, fixtures, mocking, HTTP API tests, integration testing, and GitHub Actions CI. 66 tests passed, 100% code coverage. Includes integration with a locally running Ollama model.</p>
             <div class="links">
                 <a href="https://github.com/redsea1970/python-testing-lab" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>FocusGuard — AI Assistant for Concentration</h2>
+            <p>Учебный проект компьютерного зрения для приблизительной оценки концентрации по видеопотоку с веб-камеры. MediaPipe FaceMesh определяет ключевые точки лица; OpenCV solvePnP оценивает положение головы, а положение радужки используется для приближённой оценки направления взгляда. Предусмотрены калибровка, учёт сфокусированного и отвлечённого времени, визуальные и звуковые предупреждения. Стек: Python, OpenCV, MediaPipe, NumPy, Streamlit, streamlit-webrtc, PyGame, PyAV. Модули: app.py — интерфейс и видеопоток; detector.py — анализ лица и калибровка; utils.py — вспомогательные функции.</p>
+            <p><strong>Статус:</strong> проверен синтаксис Python; установка зависимостей и запуск приложения не выполнялись. Оценка взгляда является приближённой.</p>
+            <div class="links">
+                <a href="https://github.com/redsea1970/FocusGuard" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
             </div>
         </div>
 
