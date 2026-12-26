@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Информационная безопасность — Проекты</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#080d18;--surface:#111a2b;--border:rgba(148,163,184,.16);--text:#e5edf8;--muted:#94a3b8;--accent:#38bdf8;--accent2:#2dd4bf}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 15% 5%,rgba(14,116,144,.16),transparent 35%),radial-gradient(ellipse at 85% 20%,rgba(37,99,235,.12),transparent 35%),var(--bg);color:var(--text);line-height:1.7;padding:48px 24px;min-height:100vh}
+.container{max-width:1100px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0 auto 42px;padding:12px;border:1px solid var(--border);border-radius:14px;background:rgba(8,13,24,.92)}
+nav a,.links a{color:var(--text);text-decoration:none;font-weight:600;padding:9px 15px;border:1px solid var(--border);border-radius:9px;background:rgba(17,26,43,.85)}
+nav a:hover,.links a:hover{color:var(--accent);border-color:var(--accent)}
+h1{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+h2{font-size:22px;margin-bottom:12px}
+.intro{color:var(--muted);font-size:17px;margin-bottom:32px;max-width:850px}
+.section-title{font-size:27px;margin:34px 0 18px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:linear-gradient(145deg,rgba(17,26,43,.98),rgba(12,21,36,.98));border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
+.card p{color:var(--muted);margin:9px 0}
+.card strong{color:var(--text)}
+.card-image{width:100%;height:auto;max-height:230px;object-fit:contain;background:#080d18;border-radius:10px;margin-bottom:15px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{font-size:14px}
+.status{display:inline-block;font-size:12px;color:var(--accent2);border:1px solid rgba(45,212,191,.35);border-radius:20px;padding:2px 10px;margin-bottom:10px}
+.planned{color:#fbbf24;border-color:rgba(251,191,36,.35)}
+footer{color:var(--muted);font-size:13px;margin-top:42px;text-align:center}
+@media(max-width:600px){body{padding:25px 14px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<div class="container">
+<nav aria-label="Навигация">
+<a href="index.html">← Основное портфолио</a>
+<a href="https://github.com/redsea1970" target="_blank" rel="noopener noreferrer">GitHub</a>
+</nav>
+
+<h1>Информационная безопасность</h1>
+<p class="intro">Практические и учебные проекты по инвентаризации оборудования, контролю целостности, анализу защищённости и автоматизации процессов информационной безопасности. Каждый проект имеет самостоятельный репозиторий и собственную область задач.</p>
+
+<h2 class="section-title">Реализованные проекты</h2>
+<section class="projects">
+<article class="card">
+<img class="card-image" src="https://raw.githubusercontent.com/redsea1970/techinspect/main/docs/images/cli-output.svg" alt="Пример вывода TechInspect" loading="lazy">
+<span class="status">Опубликован</span>
+<h2>TechInspect</h2>
+<p>Учебный инструмент инвентаризации компьютера в режиме чтения. Собирает сведения об операционной системе, процессоре, памяти, дисках, сетевых интерфейсах и аппаратных компонентах Windows.</p>
+<p><strong>Функции:</strong> системная инвентаризация, сбор данных через Windows PowerShell CIM, обработка ошибок, JSON-отчёты и консольная сводка.</p>
+<p><strong>Стек:</strong> Python 3.13+, psutil, PowerShell CIM, pytest, pytest-cov, Ruff, mypy.</p>
+<p><strong>Модули:</strong> cli, collector, models, reporter, windows_inventory.</p>
+<p><strong>Тестирование:</strong> 26 тестов, 100% покрытия.</p>
+<p>Образовательный инструмент. Не заменяет специальные проверки и аттестацию.</p>
+<div class="links">
+<a href="https://github.com/redsea1970/techinspect" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
+<a href="https://github.com/redsea1970/techinspect/blob/main/reports/demo-inventory-public.json" target="_blank" rel="noopener noreferrer">Пример JSON-отчёта</a>
+</div>
+</article>
+<article class="card">
+<span class="status">Опубликован</span>
+<h2>USB Security Inspector</h2>
+<p>Учебный инструмент для инвентаризации USB-устройств Windows, оценки базовых признаков риска и ведения локального реестра доверенных устройств.</p>
+<p><strong>Функции:</strong> обнаружение USB через Plug and Play, извлечение VID/PID, SHA-256 fingerprint, эвристическая оценка риска, SQLite-реестр доверенных устройств, мониторинг подключений и отключений, JSON-отчёты.</p>
+<p><strong>Стек:</strong> Python 3.13+, Windows PowerShell, SQLite, JSON, pytest, pytest-cov, Ruff, mypy.</p>
+<p><strong>Модули:</strong> cli, collector, database, identifiers, models, monitor, reporter, risk.</p>
+<p><strong>Тестирование:</strong> 12 тестов; Ruff и mypy проходят без замечаний.</p>
+<p><strong>Ограничения:</strong> мониторинг использует периодический опрос; оценка риска эвристическая, инструмент не блокирует устройства и не обнаруживает вредоносное ПО.</p>
+<div class="links">
+<a href="https://github.com/redsea1970/usb-security-inspector" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
+</div>
+</article>
+</section>
+
+<h2 class="section-title">Планируемые проекты</h2>
+<section class="projects">
+
+<article class="card"><span class="status planned">В планах</span><h2>Firmware Integrity Auditor</h2><p>Учебный контроль целостности прошивок и проверка контрольных сумм.</p></article>
+<article class="card"><span class="status planned">В планах</span><h2>InfoSec Inspection Manager</h2><p>Управление проверками, техническими материалами и документацией.</p></article>
+<article class="card"><span class="status planned">В планах</span><h2>InfoSec Regulatory Tracker</h2><p>Систематизация нормативных документов и отслеживание изменений требований.</p></article>
+<article class="card"><span class="status planned">В планах</span><h2>Technical Inspection Lab</h2><p>Учебный симулятор процессов технической проверки. Не предназначен для проведения реальных специальных исследований.</p></article>
+<article class="card"><span class="status planned">В планах</span><h2>Endpoint Security Auditor</h2><p>Учебный аудит конфигурации и базовых параметров безопасности рабочих станций.</p></article>
+<article class="card"><span class="status planned">В планах</span><h2>InfoLeakage Risk Analyzer</h2><p>Анализ потенциальных рисков утечки информации и формирование отчётов.</p></article>
+</section>
+
+<footer>Учебные проекты и инструменты. Назначение и ограничения каждого решения описываются отдельно.</footer>
+</div>
+</body>
+</html>
