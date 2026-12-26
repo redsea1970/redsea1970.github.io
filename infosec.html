@@ -88,7 +88,20 @@ footer{color:var(--muted);font-size:13px;margin-top:42px;text-align:center}
 <section class="projects">
 
 
-<article class="card"><span class="status planned">В планах</span><h2>InfoSec Inspection Manager</h2><p>Управление проверками, техническими материалами и документацией.</p></article>
+<article class="card">
+<img class="card-image" src="https://raw.githubusercontent.com/redsea1970/infosec-inspection-manager/main/docs/images/cli-overview.svg" alt="Пример CLI InfoSec Inspection Manager" loading="lazy">
+<span class="status">Опубликован</span>
+<h2>InfoSec Inspection Manager</h2>
+<p>Автономная локальная система для ведения дел технических проверок в области информационной безопасности. Помогает учитывать объекты, контрольные пункты, выявленные замечания и подтверждающие материалы.</p>
+<p><strong>Функции:</strong> создание и ведение дел, просмотр списка и карточек, управление жизненным циклом проверки, фиксация результатов, экспорт отчётов в Markdown и JSON.</p>
+<p><strong>Стек:</strong> Python 3.13+, SQLite, argparse, pytest, Ruff, mypy.</p>
+<p><strong>Модули:</strong> cli, database, models, reporting, repository, service.</p>
+<p><strong>Тестирование:</strong> 13 тестов; Ruff и mypy проходят без замечаний.</p>
+<p><strong>Ограничения:</strong> учебная система учёта. Не выполняет специальные технические проверки, исследования, аттестацию или оценку соответствия.</p>
+<div class="links">
+<a href="https://github.com/redsea1970/infosec-inspection-manager" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
+</div>
+</article>
 <article class="card"><span class="status planned">В планах</span><h2>InfoSec Regulatory Tracker</h2><p>Систематизация нормативных документов и отслеживание изменений требований.</p></article>
 <article class="card"><span class="status planned">В планах</span><h2>Technical Inspection Lab</h2><p>Учебный симулятор процессов технической проверки. Не предназначен для проведения реальных специальных исследований.</p></article>
 <article class="card"><span class="status planned">В планах</span><h2>Endpoint Security Auditor</h2><p>Учебный аудит конфигурации и базовых параметров безопасности рабочих станций.</p></article>
