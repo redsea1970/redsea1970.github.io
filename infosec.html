@@ -69,12 +69,25 @@ footer{color:var(--muted);font-size:13px;margin-top:42px;text-align:center}
 <a href="https://github.com/redsea1970/usb-security-inspector" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
 </div>
 </article>
+<article class="card">
+<span class="status">Опубликован</span>
+<h2>Firmware Integrity Auditor</h2>
+<p>Учебный инструмент аудита целостности файлов прошивок на основе SHA-256. Создаёт эталонный манифест и сравнивает текущее состояние файлов с базовой версией.</p>
+<p><strong>Функции:</strong> рекурсивное сканирование каталогов, потоковое вычисление SHA-256, создание и проверка JSON-манифестов, обнаружение изменённых, удалённых и добавленных файлов, формирование отчётов.</p>
+<p><strong>Стек:</strong> Python 3.13+, стандартная библиотека Python, pytest, pytest-cov, Ruff, mypy.</p>
+<p><strong>Модули:</strong> hashing, manifest, auditor, storage, cli.</p>
+<p><strong>Тестирование:</strong> 7 тестов; Ruff и mypy проходят без замечаний.</p>
+<p><strong>Ограничения:</strong> инструмент работает в режиме чтения, не изменяет прошивки и не выполняет их анализ или проверку подлинности производителя.</p>
+<div class="links">
+<a href="https://github.com/redsea1970/firmware-integrity-auditor" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
+</div>
+</article>
 </section>
 
 <h2 class="section-title">Планируемые проекты</h2>
 <section class="projects">
 
-<article class="card"><span class="status planned">В планах</span><h2>Firmware Integrity Auditor</h2><p>Учебный контроль целостности прошивок и проверка контрольных сумм.</p></article>
+
 <article class="card"><span class="status planned">В планах</span><h2>InfoSec Inspection Manager</h2><p>Управление проверками, техническими материалами и документацией.</p></article>
 <article class="card"><span class="status planned">В планах</span><h2>InfoSec Regulatory Tracker</h2><p>Систематизация нормативных документов и отслеживание изменений требований.</p></article>
 <article class="card"><span class="status planned">В планах</span><h2>Technical Inspection Lab</h2><p>Учебный симулятор процессов технической проверки. Не предназначен для проведения реальных специальных исследований.</p></article>
