@@ -97,6 +97,19 @@ footer{color:var(--muted);font-size:13px;margin-top:42px;text-align:center}
 </div>
 </article>
 <article class="card"><span class="status">Опубликован</span><h2>Technical Inspection Lab</h2><p>Учебный симулятор процессов технической проверки. Не предназначен для проведения реальных специальных исследований.</p><div class="links"><a href="https://github.com/redsea1970/technical-inspection-lab" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a></div></article>
+<article class="card">
+<span class="status">Опубликован</span>
+<h2>InfoLeakage Risk Analyzer</h2>
+<p>Локальный read-only инструмент для обнаружения потенциальных утечек конфиденциальной информации в текстовых файлах.</p>
+<p><strong>Функции:</strong> обнаружение адресов электронной почты, приватных ключей, API-токенов, паролей и телефонных номеров; рекурсивное сканирование каталогов; исключение отдельных правил; формирование JSON- и HTML-отчётов с маскированием найденных значений.</p>
+<p><strong>Стек:</strong> Python 3.13+, стандартная библиотека Python, pytest, pytest-cov, Ruff, mypy.</p>
+<p><strong>Качество:</strong> 16 тестов, покрытие 97%; Ruff и mypy проходят без замечаний.</p>
+<p><strong>Ограничения:</strong> инструмент работает в режиме чтения, не изменяет проверяемые файлы и не гарантирует обнаружение всех видов утечек.</p>
+<div class="links">
+<a href="https://github.com/redsea1970/infoleakage-risk-analyzer" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
+<a href="https://github.com/redsea1970/infoleakage-risk-analyzer/blob/main/README.md" target="_blank" rel="noopener noreferrer">Документация README</a>
+</div>
+</article>
 </section>
 
 <h2 class="section-title">Планируемые проекты</h2>
@@ -119,7 +132,7 @@ footer{color:var(--muted);font-size:13px;margin-top:42px;text-align:center}
 
 
 <article class="card"><span class="status">Опубликован</span><h2>Endpoint Security Auditor</h2><p>Учебный read-only аудит базовых параметров безопасности Windows.</p><p><strong>Проверки:</strong> Windows Defender Firewall, Microsoft Defender Antivirus, UAC и BitLocker.</p><p><strong>Возможности:</strong> сбор результатов, единая модель аудита, экспорт отчётов в JSON и Markdown.</p><p><strong>Технологии:</strong> Python 3.13, psutil, pytest, Ruff, mypy.</p><p><strong>Качество:</strong> 24 теста, покрытие 94%; Ruff и mypy проходят без замечаний.</p><div class="links"><a href="https://github.com/redsea1970/endpoint-security-auditor" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a></div></article>
-<article class="card"><span class="status planned">В планах</span><h2>InfoLeakage Risk Analyzer</h2><p>Анализ потенциальных рисков утечки информации и формирование отчётов.</p></article>
+
 
 
 </section>
