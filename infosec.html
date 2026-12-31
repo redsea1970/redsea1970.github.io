@@ -96,7 +96,21 @@ footer{color:var(--muted);font-size:13px;margin-top:42px;text-align:center}
 <a href="https://github.com/redsea1970/infosec-regulatory-tracker" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
 </div>
 </article>
-<article class="card"><span class="status">Опубликован</span><h2>Technical Inspection Lab</h2><p>Учебный симулятор процессов технической проверки. Не предназначен для проведения реальных специальных исследований.</p><div class="links"><a href="https://github.com/redsea1970/technical-inspection-lab" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a></div></article>
+<article class="card">
+<span class="status">Опубликован</span>
+<h2>Technical Inspection Lab</h2>
+<p>Учебный симулятор рабочего процесса технического обследования объектов информационной инфраструктуры. Позволяет пройти сценарий проверки, зафиксировать результаты и сформировать комплект отчётных документов.</p>
+<p><strong>Функции:</strong> выполнение учебных сценариев проверки рабочих станций и сетей; фиксация результатов по отдельным контрольным пунктам; заполнение паспорта обследования; сохранение истории проверок в SQLite; экспорт отчётов в JSON, Markdown, DOCX и PDF.</p>
+<p><strong>Документы:</strong> структурированный отчёт с паспортом обследования, сводкой результатов, статусами проверок и описанием замечаний. Поддерживаются DOCX и PDF.</p>
+<p><strong>Стек:</strong> Python 3.13+, SQLite, python-docx, ReportLab, pytest, Ruff, mypy.</p>
+<p><strong>Модули:</strong> cli, models, engine, scenarios, markdown, documents, storage.</p>
+<p><strong>Тестирование:</strong> 18 тестов; Ruff и mypy проходят без замечаний.</p>
+<p><strong>Ограничения:</strong> учебная симуляция. Не выполняет реальные специальные исследования, инструментальные измерения или обнаружение технических средств перехвата. Документы не являются официальными актами или заключениями.</p>
+<div class="links">
+<a href="https://github.com/redsea1970/technical-inspection-lab" target="_blank" rel="noopener noreferrer">GitHub — исходный код</a>
+<a href="https://github.com/redsea1970/technical-inspection-lab/blob/main/README.md" target="_blank" rel="noopener noreferrer">Документация README</a>
+</div>
+</article>
 <article class="card">
 <span class="status">Опубликован</span>
 <h2>InfoLeakage Risk Analyzer</h2>
